@@ -31,3 +31,5 @@ body[data-wallpaper="plain-08"]{background:radial-gradient(ellipse at 80% 0,#233
 body[data-wallpaper="plain-09"]{background:radial-gradient(ellipse at 80% 0,#9673cf55,transparent 50%),#100e18}
 body[data-wallpaper="plain-10"]{background:radial-gradient(ellipse at 80% 0,#39394355,transparent 50%),#100e18}
 body[data-wallpaper="winter-tree"]{background:radial-gradient(ellipse at 85% 32%,#245d48 0,transparent 40%),linear-gradient(145deg,#102b2a,#100e18 65%)}body[data-wallpaper="winter-snow"]{background:linear-gradient(145deg,#233e62,#100e18 70%)}body[data-wallpaper="winter-night"]{background:linear-gradient(145deg,#1b1d43,#090b16)}body[data-wallpaper="winter-lights"]{background:linear-gradient(145deg,#1d2639,#100e18)}
+
+.app{position:relative;z-index:2}.seasonal-tree{z-index:0}
