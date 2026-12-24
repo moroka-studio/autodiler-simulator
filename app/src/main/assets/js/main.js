@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id);
 const defaults={balance:GameData.START_BALANCE,cars:[],market:Cars.generateMarket(10),deviceOwned:false,profit:0,transactions:[],level:1,city:"Москва",mode:"career",dealership:{name:"MOROKA AUTO",logo:"M",level:1,branches:["Москва"],parking:4,interior:1},staff:[],reputation:50,loans:[],expenses:0,rareCars:[],night:false,stats:{bought:0,sold:0,repairs:0},documents:true};
 let state=SaveGame.load()||defaults;
+state.adminUnlocked=false;
 Object.keys(defaults).forEach(k=>{if(state[k]===undefined)state[k]=defaults[k]});
 if(!state.market?.length)state.market=Cars.generateMarket(10);
 state.market.forEach(c=>{if(!c.city)c.city=state.city;if(!c.saleType)c.saleType=["private","urgent","auction","dealer"][Math.floor(Math.random()*4)]});
@@ -54,7 +55,7 @@ if(id==="take-loan"){state.balance+=100000;state.loans.push({left:120000});tx("�
 if(id==="pay-loan"){const l=state.loans.find(x=>x.left>0);if(!l)return toast("Долгов нет");spend(10000,()=>l.left=Math.max(0,l.left-10000),"Платёж по кредиту")}
 if(id==="pay-expenses"){const cost=6500+state.staff.reduce((a,s)=>a+s.salary/10,0);spend(cost,()=>state.expenses+=cost,"Расходы оплачены")}
 if(id==="night-toggle"){state.night=!state.night;document.body.classList.toggle("night-mode",state.night)}
-if(id==="free-mode"){state.mode=state.mode==="free"?"career":"free";if(state.mode==="free")state.reputation=Math.max(state.reputation,50);toast("Режим изменён: "+(state.mode==="free"?"Свободная игра":"Карьера"))}
+if(id==="free-mode"){state.mode=state.mode==="free"?"career":"free";if(state.mode==="free"){state.balance=Math.max(state.balance,100000000);state.reputation=100;state.level=10;toast("Свободный режим: 100 млн ₽, уровень 10, без обязательного развития")}else toast("Возвращение в карьеру. Баланс и покупки сохраняются")}
 if(id==="special-market"){const c=Cars.generate();c.rare=true;c.price=Math.max(GameData.MIN_CAR_PRICE,Math.round(c.price*1.4));c.city=state.city;state.market.unshift(c);toast("Появилось редкое предложение")}
 update()})}
 function spend(cost,fn,msg){if(state.balance<cost){toast("Недостаточно средств");return}state.balance-=cost;fn();tx(msg,-cost);toast(msg);update()}
