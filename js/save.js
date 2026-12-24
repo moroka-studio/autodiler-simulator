@@ -1,0 +1,1 @@
+window.SaveGame={KEY:"moroka_autodiler_save_v1",save(state){try{localStorage.setItem(this.KEY,JSON.stringify(state));return true}catch(e){console.error("Save failed",e);return false}},load(){try{const raw=localStorage.getItem(this.KEY);return raw?JSON.parse(raw):null}catch(e){console.error("Load failed",e);return null}},clear(){localStorage.removeItem(this.KEY)}};
