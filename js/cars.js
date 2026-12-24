@@ -18,7 +18,7 @@ window.Cars = {
     };
     car.price=Economy.estimate(car); return car;
   },
-  generateMarket(count=8){return Array.from({length:count},()=>this.generate())},
+  generateMarket(count=8){return Array.from({length:count},()=>{const car=this.generate();const kinds=["private","private","urgent","auction","dealer"];car.saleType=kinds[this.random(0,kinds.length-1)];if(car.saleType==="urgent")car.price=Math.max(GameData.MIN_CAR_PRICE,Math.round(car.price*.84));if(car.saleType==="dealer")car.price=Math.round(car.price*1.08);return car})},
   overall(car){return Economy.averageCondition(car.parts)},
   partRows(car){return GameData.PARTS.map(([label,key])=>({label,value:car.parts[key]}))},
   visual(car){
