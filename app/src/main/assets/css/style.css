@@ -35,3 +35,16 @@ main{padding:15px 13px 24px}
 @media(min-width:650px){.app{max-width:900px}.app-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:25px 12px}.app-symbol{width:62px;height:62px}.app-icon b{font-size:11px}}
 
 .sale-choice{border:1px solid var(--line);background:#ffffff05;border-radius:13px;padding:12px;margin:12px 0}.sale-choice>b{font-size:13px}.sale-choice p{font-size:11px;color:var(--muted);line-height:1.5}.sale-choice button{width:100%;margin-top:8px}.listing-tag{color:#b99aff;border-color:#7656a8}
+
+/* Real reference photos for supported generations + honest 2D tuning preview */
+.car-photo-wrap{height:auto;min-height:150px;display:flex;flex-direction:column;position:relative;gap:0;padding:7px}
+.car-real-photo{display:block;width:100%;height:155px;object-fit:cover;object-position:center;border-radius:10px;background:#211d2e}
+.photo-caption{font-size:8px;letter-spacing:1.4px;color:#b9a6e8;padding:7px 2px 2px}
+.tuning-state{position:absolute;top:13px;left:13px;max-width:90%;font-size:8px;letter-spacing:.7px;color:#fff;background:#171421d9;border:1px solid #ffffff30;border-radius:7px;padding:5px 7px}
+.tuning-state:empty{display:none}
+.photo-fallback{display:none;width:100%}
+.photo-failed .photo-fallback{display:block}
+.photo-failed .photo-caption{display:none}
+.tune-live-preview{margin:8px 0 12px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#14111d}
+.tune-live-preview .car-visual{margin:0}
+@media(max-width:390px){.car-real-photo{height:135px}}
