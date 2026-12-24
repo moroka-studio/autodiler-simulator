@@ -9,10 +9,12 @@ window.Economy={
     "BMW|M3|E30":16000000,"BMW|M3|E36":5500000,"BMW|M3|E46":7500000,"BMW|M3|E90/E92":5700000,"BMW|M3|F80":8500000,"BMW|M3|G80":12500000,
     "BMW|5 Series|E34":850000,"BMW|5 Series|E39":1050000,"BMW|5 Series|E60/E61":1350000,"BMW|5 Series|F10/F11":2200000,"BMW|5 Series|G30/G31":3900000,"BMW|5 Series|G60/G61":5600000,
     "BMW|X5|E53":1050000,"BMW|X5|E70":1750000,"BMW|X5|F15":3200000,"BMW|X5|G05":6800000,
-    "Ferrari|Testarossa|":17000000,"Ferrari|F40|":130000000,
-    "Ferrari|360 Modena|":10000000,"Ferrari|F430|":14000000,"Ferrari|458 Italia|":26000000,"Ferrari|488|":32000000,
-    "Lamborghini|Countach|":65000000,"Lamborghini|Diablo|":35000000,"Lamborghini|Murcielago|":26000000,"Lamborghini|Gallardo|":11500000,"Lamborghini|Huracan|":26000000,
-    "Porsche|911|":12500000,"Porsche|Cayenne|":8500000,"Porsche|Boxster|":4800000
+    "Ferrari|Testarossa|Tipo F110":17000000,"Ferrari|F40|F120":130000000,
+    "Ferrari|360 Modena|F131":10000000,"Ferrari|F430|F131":14000000,"Ferrari|458 Italia|F142":26000000,"Ferrari|488|F142M":32000000,
+    "Lamborghini|Countach|LP":65000000,"Lamborghini|Diablo|Diablo":35000000,"Lamborghini|Murcielago|L147":26000000,"Lamborghini|Gallardo|L140":11500000,"Lamborghini|Huracan|L539":26000000,
+    "Porsche|911|G-Series":8500000,"Porsche|911|964":12000000,"Porsche|911|993":18000000,"Porsche|911|996":6500000,"Porsche|911|997":9000000,"Porsche|911|991":14000000,"Porsche|911|992":19000000,
+    "Porsche|Cayenne|955":1300000,"Porsche|Cayenne|958":2800000,"Porsche|Cayenne|9Y0":8500000,
+    "Porsche|Boxster|986":1700000,"Porsche|Boxster|987":2500000,"Porsche|Boxster|981":4200000,"Porsche|Boxster|718":6200000
   },
   modelAnchors:{
     "Toyota|Corolla":1900000,"Toyota|Camry":3200000,"Toyota|Supra":8500000,"Toyota|Crown":4200000,"Toyota|Land Cruiser":8500000,"Toyota|RAV4":3200000,"Toyota|Chaser":1900000,"Toyota|Mark II":1800000,
