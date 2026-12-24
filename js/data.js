@@ -153,7 +153,7 @@ window.GameData = {
     ["Tesla","Model Y",[["初代",2020,2026,"кроссовер",["Standard","Long Range","Performance"]]]]
   ].map(([brand, model, generations]) => ({
     brand, model,
-    generations: generations.map(([code, from, to, body, trims]) => ({code, from, to, body, trims}))
+    generations: generations.map(([code, from, to, body, trims]) => ({code, from: Math.max(1970, from), to, body, trims})).filter(g => g.from <= g.to)
   }))
 };
 window.GameData.BRANDS = [...new Set(window.GameData.CATALOG.map(x => x.brand))].map(name => ({
