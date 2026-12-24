@@ -12,3 +12,24 @@
 .tune-actions button{font-size:12px}
 
 .feature-grid{display:grid;gap:12px}.feature-card{min-width:0}.feature-card>b{font-size:14px}.feature-body{display:grid;gap:9px;margin-top:10px}.feature-body p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}.feature-body button{width:100%;margin-top:3px}.feature-body input,.feature-body select,.modal input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#100e18;color:var(--text);font:inherit;font-size:12px}.feature-body select{min-height:42px}.feature-body .primary-btn,.feature-body .secondary-btn{font-size:10px}.night-mode{filter:brightness(.82)}.night-mode .splash{filter:none}.bottom-nav{overflow-x:auto;justify-content:flex-start;gap:8px}.nav-item{flex:0 0 58px}.feature-body .transaction{border-top:1px solid var(--line)}@media(min-width:650px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Phone-style launcher and compact mobile layout */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-height:100dvh}
+.app{width:100%;max-width:760px;min-height:100dvh;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+.phone-status{height:25px;padding:4px 17px 0;display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:#d9d2e8;background:#100e18}
+.topbar{height:60px;padding:8px 14px}
+main{padding:15px 13px 24px}
+.app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 7px;padding:13px 3px 18px}
+.app-icon{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:0}
+.app-symbol{width:53px;height:53px;border-radius:16px;display:grid;place-items:center;font-style:normal;font-size:25px;font-weight:800;box-shadow:0 5px 14px #0004;border:1px solid #ffffff18}
+.app-icon b{font-size:9px;font-weight:600;text-align:center;white-space:nowrap}
+.market-symbol{background:linear-gradient(145deg,#7455b8,#39285c)}.garage-symbol{background:linear-gradient(145deg,#426f89,#253b50)}.dealer-symbol{background:linear-gradient(145deg,#986b48,#563a2b)}.workshop-symbol{background:linear-gradient(145deg,#63717c,#303b45)}.city-symbol{background:linear-gradient(145deg,#3e8b83,#234f55)}.finance-symbol{background:linear-gradient(145deg,#398b68,#22533f)}.tools-symbol{background:linear-gradient(145deg,#77728d,#3f3a55)}.computer-symbol{background:linear-gradient(145deg,#5572a8,#2b3c64)}.collection-symbol{background:linear-gradient(145deg,#a47c4e,#634526)}.admin-symbol{background:linear-gradient(145deg,#9b435a,#572437)}
+.welcome{padding:12px 0 18px}.welcome h1{font-size:25px}.stats-grid{gap:7px}.stat-card{padding:11px 9px}.stat-card b{font-size:12px}
+.bottom-nav{width:100%;height:calc(62px + env(safe-area-inset-bottom));padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:0;justify-content:space-around;overflow-x:auto}
+.nav-item{flex:0 0 54px;min-width:0}.nav-item span{font-size:18px}.nav-item small{font-size:8px}
+.modal-backdrop{padding:0;place-items:end center}.modal{width:100%;max-width:560px;max-height:88dvh;border-radius:20px 20px 0 0;padding:18px 15px calc(18px + env(safe-area-inset-bottom))}
+.modal input{min-height:43px}.field-label{display:block;font-size:11px;color:var(--muted);margin:14px 0 6px}.check-line{display:flex;align-items:center;gap:9px;font-size:11px;margin-top:12px}.check-line input{width:18px;height:18px}
+.chat-head{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}.chat-head small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.chat-log{display:flex;flex-direction:column;gap:9px;max-height:38dvh;overflow:auto;padding:13px 0}.chat-msg{max-width:86%;padding:9px 11px;border-radius:12px;background:#282337}.chat-msg.buyer{align-self:flex-end;background:#3c2c59}.chat-msg small{font-size:9px;color:var(--purple)}.chat-msg p{margin:4px 0 0;color:var(--text);font-size:11px}.chat-compose{display:grid;grid-template-columns:1fr auto;gap:7px}.chat-compose button{padding:9px 11px}.chat-hint{font-size:9px!important}.chat-accept{width:100%;margin-top:10px}
+@media(max-width:360px){.app-grid{gap:17px 3px}.app-symbol{width:47px;height:47px}.app-icon b{font-size:8px}.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:650px){.app{max-width:900px}.app-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:25px 12px}.app-symbol{width:62px;height:62px}.app-icon b{font-size:11px}}
