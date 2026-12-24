@@ -39,7 +39,7 @@ class MainActivity : Activity() {
             browser.webViewClient = object : WebViewClient() {
                 override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
                     if (request.isForMainFrame) {
-                        showError("Не удалось открыть игровой экран", "Код: ${error.errorCode}\n${error.description}")
+                        showError("Не удалось открыть игровой экран", "Код: ${error.errorCode}\\n${error.description}")
                     }
                 }
 
@@ -50,6 +50,7 @@ class MainActivity : Activity() {
             }
             setContentView(browser)
             browser.loadUrl("file:///android_asset/index.html")
+            UpdateChecker(this).check()
         } catch (error: Throwable) {
             android.util.Log.e("AutoDiler", "Startup failure", error)
             showError("Ошибка запуска AutoDiler Simulator", error.javaClass.name + ": " + (error.message ?: "без описания"))
@@ -59,7 +60,7 @@ class MainActivity : Activity() {
     private fun showError(title: String, details: String) {
         try {
             val view = TextView(this)
-            view.text = title + "\n\n" + details + "\n\nОтправь этот экран разработчику."
+            view.text = title + "\\n\\n" + details + "\\n\\nОтправь этот экран разработчику."
             view.textSize = 16f
             view.setTextColor(Color.WHITE)
             view.setBackgroundColor(Color.rgb(22, 20, 30))
