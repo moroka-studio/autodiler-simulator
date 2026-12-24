@@ -33,3 +33,38 @@ body[data-wallpaper="plain-10"]{background:radial-gradient(ellipse at 80% 0,#393
 body[data-wallpaper="winter-tree"]{background:radial-gradient(ellipse at 85% 32%,#245d48 0,transparent 40%),linear-gradient(145deg,#102b2a,#100e18 65%)}body[data-wallpaper="winter-snow"]{background:linear-gradient(145deg,#233e62,#100e18 70%)}body[data-wallpaper="winter-night"]{background:linear-gradient(145deg,#1b1d43,#090b16)}body[data-wallpaper="winter-lights"]{background:linear-gradient(145deg,#1d2639,#100e18)}
 
 .app{position:relative;z-index:2}.seasonal-tree{z-index:0}
+
+/* Distinct illustrated CSS wallpapers: each preset has its own scene and lighting */
+.wallpaper-swatch{position:relative;overflow:hidden}
+.wallpaper-swatch.plain-01{background:radial-gradient(circle at 70% 25%,#72717b 0 2px,transparent 3px),linear-gradient(145deg,#35343e,#111018)}
+.wallpaper-swatch.plain-02{background:radial-gradient(ellipse at 75% 15%,#a78bfa 0,transparent 38%),linear-gradient(145deg,#392653,#100e18)}
+.wallpaper-swatch.plain-03{background:radial-gradient(circle at 20% 30%,#9bd4ff 0 2px,transparent 3px),linear-gradient(145deg,#173e67,#101522)}
+.wallpaper-swatch.plain-04{background:radial-gradient(ellipse at 70% 80%,#55b88b 0,transparent 40%),linear-gradient(145deg,#123e35,#101522)}
+.wallpaper-swatch.plain-05{background:radial-gradient(ellipse at 80% 20%,#c45b70 0,transparent 35%),linear-gradient(145deg,#552334,#100e18)}
+.wallpaper-swatch.plain-06{background:repeating-linear-gradient(135deg,#75818d 0 2px,#29313b 3px 8px)}
+.wallpaper-swatch.plain-07{background:radial-gradient(ellipse at 50% 100%,#d4ad76 0,transparent 45%),linear-gradient(145deg,#51402e,#15121a)}
+.wallpaper-swatch.plain-08{background:linear-gradient(180deg,#131b38 0 55%,#27334b 56% 63%,#101018 64%),radial-gradient(circle at 70% 20%,#fff 0 1px,transparent 2px)}
+.wallpaper-swatch.plain-09{background:radial-gradient(circle at 65% 35%,#e0b9ff 0 2px,transparent 3px),radial-gradient(ellipse at 60% 35%,#7042b8,transparent 55%),#100e22}
+.wallpaper-swatch.plain-10{background:linear-gradient(135deg,#33333d 0 1px,transparent 1px 50%),linear-gradient(315deg,#282832 0 1px,#111018 1px 50%);background-size:12px 12px}
+.wallpaper-swatch.winter-tree{background:radial-gradient(circle at 50% 25%,#ffe6a2 0 2px,transparent 3px),linear-gradient(160deg,#24644d,#101a22)}
+.wallpaper-swatch.winter-snow{background:radial-gradient(circle,#fff 1px,transparent 2px),linear-gradient(145deg,#a6c9e9,#253c5b 70%);background-size:13px 13px,auto}
+.wallpaper-swatch.winter-night{background:radial-gradient(circle at 75% 22%,#fff4ca 0 5px,transparent 6px),linear-gradient(160deg,#252a58,#080b18)}
+.wallpaper-swatch.winter-lights{background:radial-gradient(circle at 15% 20%,#ffcf70 0 3px,transparent 4px),radial-gradient(circle at 50% 20%,#ff8585 0 3px,transparent 4px),radial-gradient(circle at 85% 20%,#8de6b0 0 3px,transparent 4px),linear-gradient(145deg,#26364b,#101018)}
+body[data-wallpaper="plain-01"]{background:radial-gradient(ellipse at 75% 12%,#66636e55,transparent 38%),linear-gradient(160deg,#24232d,#100e18 72%)}
+body[data-wallpaper="plain-02"]{background:radial-gradient(ellipse at 78% 18%,#9569d955,transparent 44%),linear-gradient(145deg,#322044,#100e18 72%)}
+body[data-wallpaper="plain-03"]{background:radial-gradient(circle at 18% 25%,#b9e3ff33 0 2px,transparent 3px),linear-gradient(155deg,#173d65,#101522 72%)}
+body[data-wallpaper="plain-04"]{background:radial-gradient(ellipse at 75% 80%,#45a77a44,transparent 45%),linear-gradient(145deg,#123d34,#100e18 72%)}
+body[data-wallpaper="plain-05"]{background:radial-gradient(ellipse at 82% 15%,#bd4e6844,transparent 40%),linear-gradient(150deg,#4b202f,#100e18 72%)}
+body[data-wallpaper="plain-06"]{background:repeating-linear-gradient(135deg,#77818b12 0 1px,transparent 1px 16px),linear-gradient(145deg,#303b46,#11131a 75%)}
+body[data-wallpaper="plain-07"]{background:radial-gradient(ellipse at 50% 100%,#c49b6644,transparent 45%),linear-gradient(145deg,#4b3a2a,#15121a 75%)}
+body[data-wallpaper="plain-08"]{background:radial-gradient(circle at 12% 20%,#fff 0 1px,transparent 2px),radial-gradient(circle at 75% 10%,#fff 0 1px,transparent 2px),linear-gradient(180deg,#151e3b,#273149 55%,#101018 76%)}
+body[data-wallpaper="plain-09"]{background:radial-gradient(ellipse at 68% 30%,#7644b855,transparent 45%),radial-gradient(circle at 22% 18%,#fff 0 1px,transparent 2px),linear-gradient(145deg,#17132e,#090b17)}
+body[data-wallpaper="plain-10"]{background:linear-gradient(135deg,#ffffff08 1px,transparent 1px),linear-gradient(315deg,#ffffff08 1px,transparent 1px),#111018;background-size:22px 22px}
+body[data-wallpaper="winter-tree"]{background:radial-gradient(ellipse at 82% 36%,#2d946344,transparent 35%),radial-gradient(circle at 80% 18%,#ffe6a255 0 2px,transparent 3px),linear-gradient(145deg,#123b36,#101522 72%)}
+body[data-wallpaper="winter-snow"]{background:radial-gradient(circle,#ffffff55 1px,transparent 2px),linear-gradient(145deg,#456b91,#101522 75%);background-size:24px 24px,auto}
+body[data-wallpaper="winter-night"]{background:radial-gradient(circle at 78% 16%,#fff1c8 0 12px,transparent 13px),radial-gradient(ellipse at 78% 16%,#9b8ad755,transparent 30%),linear-gradient(145deg,#20234c,#080b16 75%)}
+body[data-wallpaper="winter-lights"]{background:radial-gradient(circle at 10% 8%,#ffcf70 0 3px,transparent 5px),radial-gradient(circle at 35% 8%,#ff8585 0 3px,transparent 5px),radial-gradient(circle at 60% 8%,#8de6b0 0 3px,transparent 5px),radial-gradient(circle at 85% 8%,#9bd4ff 0 3px,transparent 5px),linear-gradient(145deg,#1c2b42,#100e18 75%)}
+.seasonal-tree{right:10px;top:118px;bottom:auto;width:112px;height:174px;opacity:.16;z-index:1;filter:drop-shadow(0 0 18px #8ed6b0)}
+.seasonal-tree:before{width:104px;height:150px;left:4px;top:0;border:0;background:linear-gradient(180deg,#4da77b,#14523f);clip-path:polygon(50% 0,61% 21%,55% 21%,72% 43%,64% 43%,86% 68%,62% 68%,62% 100%,38% 100%,38% 68%,14% 68%,36% 43%,28% 43%,45% 21%,39% 21%)}
+.seasonal-tree:after{top:139px;width:15px;height:27px;background:#76533a}
+.seasonal-tree span{top:2px;left:46px}.seasonal-tree i{top:64px;left:43px}
