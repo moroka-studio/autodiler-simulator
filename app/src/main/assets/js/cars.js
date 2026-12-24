@@ -8,7 +8,7 @@ window.Cars = {
     const trim=generation.trims[this.random(0,generation.trims.length-1)];
     const realMileage=this.random(45000,Math.min(520000,Math.max(65000,(2026-year)*12500+45000)));
     const parts={}; GameData.PARTS.forEach(([,key])=>parts[key]=this.random(35,100));
-    const base=this.random(65000,1250000);
+    const base=Economy.basePriceFor({brand:family.brand,model:family.model,generation:generation.code,year,trim});
     const car={
       id:this.uid(),brand:family.brand,model:family.model,generation:generation.code,
       body:generation.body,trim,year,basePrice:base,realMileage,odometer:realMileage,
@@ -19,7 +19,7 @@ window.Cars = {
     };
     car.price=Economy.estimate(car); return car;
   },
-  generateMarket(count=8){return Array.from({length:count},()=>{const car=this.generate();const kinds=["private","private","urgent","auction","dealer"];car.saleType=kinds[this.random(0,kinds.length-1)];if(car.saleType==="urgent")car.price=Math.max(GameData.MIN_CAR_PRICE,Math.round(car.price*.84));if(car.saleType==="dealer")car.price=Math.round(car.price*1.08);return car})},
+  generateMarket(count=8){return Array.from({length:count},()=>{const car=this.generate();const kinds=["private","private","urgent","dealer"];car.saleType=kinds[this.random(0,kinds.length-1)];if(car.saleType==="urgent")car.price=Math.max(GameData.MIN_CAR_PRICE,Math.round(car.price*.84));if(car.saleType==="dealer")car.price=Math.round(car.price*1.08);return car})},
   overall(car){return Economy.averageCondition(car.parts)},
   partRows(car){return GameData.PARTS.map(([label,key])=>({label,value:car.parts[key]}))},
   photo(car){
