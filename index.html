@@ -50,12 +50,12 @@
           <button class="app-icon" data-screen="collection"><i class="app-symbol collection-symbol">◇</i><b>Коллекция</b></button>
           <button class="app-icon" data-screen="admin"><i class="app-symbol admin-symbol">⌘</i><b>Админ</b></button>
         </div>
-        <div class="panel notice"><div class="notice-icon">i</div><div><b>Начните с первой сделки</b><p>Найдите автомобиль на автобазаре. Проверяйте состояние узлов и не тратьте весь капитал на одну покупку.</p></div></div>
+        <div class="panel notice"><div class="notice-icon">i</div><div><b>Инструкция игры</b><p>1. Откройте автобазар и выберите автомобиль. 2. Проверьте состояние и поторгуйтесь с продавцом в чате. 3. Купите авто, отремонтируйте и установите тюнинг. 4. Выставьте машину на продажу. 5. Вкладывайте прибыль в площадку, филиалы, интерьер и сотрудников. 6. Переезд между городами занимает игровое время.</p></div></div>
       </section>
 
       <section id="market" class="screen">
         <div class="page-title"><span class="eyebrow">ПОИСК И ПОКУПКА</span><h1>Автобазар</h1><p>Каждый автомобиль имеет собственную историю, пробег и техническое состояние.</p></div>
-        <div class="filter-row" id="market-filters"><button class="filter-chip active" data-market-filter="all">Все</button><button class="filter-chip" data-market-filter="private">Частники</button><button class="filter-chip" data-market-filter="urgent">Срочная продажа</button><button class="filter-chip" data-market-filter="auction">Аукцион</button><button class="filter-chip" data-market-filter="dealer">Другие дилеры</button></div>
+        <div class="market-sort-row"><label for="market-sort">Сортировка</label><select id="market-sort"><option value="none">Без сортировки</option><option value="price-asc">Цена: по возрастанию</option><option value="price-desc">Цена: по убыванию</option><option value="rare-desc">Редкость: по убыванию</option><option value="rare-asc">Редкость: по возрастанию</option></select></div><div class="filter-row" id="market-filters"><button class="filter-chip active" data-market-filter="all">Все</button><button class="filter-chip" data-market-filter="private">Частники</button><button class="filter-chip" data-market-filter="urgent">Срочная продажа</button><button class="filter-chip" data-market-filter="auction">Аукцион</button><button class="filter-chip" data-market-filter="dealer">Другие дилеры</button></div>
         <div id="market-list" class="car-list"></div>
       </section>
 
@@ -86,8 +86,8 @@
       </section>
     </main>
 
-    <nav class="bottom-nav"><button class="nav-item" data-screen="dashboard"><span>⌂</span><small>Домой</small></button>
-      <button class="nav-item active" data-screen="dashboard"><span>⌂</span><small>Главная</small></button>
+    <nav class="bottom-nav"><button class="nav-item active" data-screen="dashboard"><span>⌂</span><small>Главная</small></button>
+      <button class="nav-item" data-screen="dashboard"><span>⌂</span><small>Домой</small></button>
       <button class="nav-item" data-screen="market"><span>⌕</span><small>Автобазар</small></button>
       <button class="nav-item" data-screen="garage"><span>▤</span><small>Автопарк</small></button>
       <button class="nav-item" data-screen="equipment"><span>⚙</span><small>Приборы</small></button>
