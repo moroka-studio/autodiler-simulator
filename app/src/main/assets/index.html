@@ -41,13 +41,18 @@
           <button class="quick-card" data-screen="garage"><span class="quick-icon">▤</span><b>Мой автопарк</b><small>Ваши автомобили</small></button>
           <button class="quick-card" data-screen="equipment"><span class="quick-icon">⚙</span><b>Оборудование</b><small>Инструменты дилера</small></button>
           <button class="quick-card" data-screen="business"><span class="quick-icon">▥</span><b>Бизнес</b><small>Развитие и финансы</small></button>
+          <button class="quick-card" data-screen="dealership"><span class="quick-icon">⌂</span><b>Автосалон</b><small>Площадка и филиалы</small></button>
+          <button class="quick-card" data-screen="workshop"><span class="quick-icon">⚒</span><b>Мастерская</b><small>Ремонт и запчасти</small></button>
+          <button class="quick-card" data-screen="city"><span class="quick-icon">⌖</span><b>Города России</b><small>Другие регионы</small></button>
+          <button class="quick-card" data-screen="computer"><span class="quick-icon">▣</span><b>Компьютер</b><small>Управление компанией</small></button>
+          <button class="quick-card" data-screen="collection"><span class="quick-icon">◇</span><b>Коллекция</b><small>Редкие автомобили</small></button>
         </div>
         <div class="panel notice"><div class="notice-icon">i</div><div><b>Начните с первой сделки</b><p>Найдите автомобиль на автобазаре. Проверяйте состояние узлов и не тратьте весь капитал на одну покупку.</p></div></div>
       </section>
 
       <section id="market" class="screen">
         <div class="page-title"><span class="eyebrow">ПОИСК И ПОКУПКА</span><h1>Автобазар</h1><p>Каждый автомобиль имеет собственную историю, пробег и техническое состояние.</p></div>
-        <div class="filter-row"><span class="filter-chip active">Все автомобили</span><span class="filter-chip">До 150 000 ₽</span></div>
+        <div class="filter-row" id="market-filters"><button class="filter-chip active" data-market-filter="all">Все</button><button class="filter-chip" data-market-filter="private">Частники</button><button class="filter-chip" data-market-filter="urgent">Срочная продажа</button><button class="filter-chip" data-market-filter="auction">Аукцион</button><button class="filter-chip" data-market-filter="dealer">Другие дилеры</button></div>
         <div id="market-list" class="car-list"></div>
       </section>
 
@@ -64,6 +69,12 @@
         <div id="device-status" class="panel"></div>
       </section>
 
+
+      <section id="dealership" class="screen"><div class="page-title"><span class="eyebrow">ВАША НЕДВИЖИМОСТЬ</span><h1>Автосалон</h1><p>Оформляйте площадку, улучшайте её и открывайте новые филиалы.</p></div><div id="dealership-panel"></div></section>
+      <section id="workshop" class="screen"><div class="page-title"><span class="eyebrow">ОБСЛУЖИВАНИЕ</span><h1>Мастерская</h1><p>Диагностика, ремонт узлов, кузовные работы и установка деталей.</p></div><div id="workshop-panel"></div></section>
+      <section id="city" class="screen"><div class="page-title"><span class="eyebrow">ГЕОГРАФИЯ</span><h1>Города России</h1><p>Выбирайте город, изучайте предложения и заказывайте доставку автомобилей.</p></div><div id="city-panel"></div></section>
+      <section id="computer" class="screen"><div class="page-title"><span class="eyebrow">РАБОЧЕЕ МЕСТО</span><h1>Компьютер дилера</h1><p>Финансы, сотрудники, репутация, кредиты и статистика компании.</p></div><div id="computer-panel"></div></section>
+      <section id="collection" class="screen"><div class="page-title"><span class="eyebrow">ОСОБЫЕ ЭКЗЕМПЛЯРЫ</span><h1>Коллекция</h1><p>Сохраняйте редкие автомобили и собирайте уникальный автопарк.</p></div><div id="collection-panel"></div></section>
       <section id="business" class="screen">
         <div class="page-title"><span class="eyebrow">ФИНАНСЫ</span><h1>Бизнес</h1><p>Следите за капиталом и результатами сделок.</p></div>
         <div class="stats-grid"><article class="stat-card"><span>СТАРТОВЫЙ КАПИТАЛ</span><b>150 000 ₽</b></article><article class="stat-card"><span>ЧИСТАЯ ПРИБЫЛЬ</span><b id="business-profit">0 ₽</b></article></div>
@@ -77,6 +88,9 @@
       <button class="nav-item" data-screen="garage"><span>▤</span><small>Автопарк</small></button>
       <button class="nav-item" data-screen="equipment"><span>⚙</span><small>Приборы</small></button>
       <button class="nav-item" data-screen="business"><span>▥</span><small>Бизнес</small></button>
+      <button class="nav-item" data-screen="dealership"><span>⌂</span><small>Салон</small></button>
+      <button class="nav-item" data-screen="workshop"><span>⚒</span><small>Сервис</small></button>
+      <button class="nav-item" data-screen="city"><span>⌖</span><small>Города</small></button>
     </nav>
   </div>
 
