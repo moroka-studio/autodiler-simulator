@@ -48,3 +48,5 @@ main{padding:15px 13px 24px}
 .tune-live-preview{margin:8px 0 12px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#14111d}
 .tune-live-preview .car-visual{margin:0}
 @media(max-width:390px){.car-real-photo{height:135px}}
+
+.photo-caption small{display:block;margin-top:3px;font-size:8px;letter-spacing:0;text-transform:none}.photo-caption a{color:#9f91bb;text-decoration:none}
