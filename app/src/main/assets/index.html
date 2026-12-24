@@ -1,34 +1,91 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101016"><title>AutoDiler Simulator</title><style>
-:root{--bg:#101016;--panel:#191923;--panel2:#222231;--line:#303044;--text:#f4f2fa;--muted:#9693a8;--purple:#9870ff;--green:#4bd49a;--red:#ff657d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif}button{font:inherit;cursor:pointer;border:0}.splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,#292044,#101016 65%);display:grid;place-content:center;text-align:center;z-index:5;transition:opacity .5s}.brand{font-weight:900;letter-spacing:5px;font-size:27px}.brand span{color:var(--purple)}.splash h1{font-size:19px;letter-spacing:3px;margin:28px 0 8px}.splash p{color:var(--muted);font-size:12px;letter-spacing:2px}.loader{width:190px;height:4px;background:#343044;margin:25px auto;border-radius:8px;overflow:hidden}.loader i{display:block;height:100%;width:0;background:var(--purple);animation:load 1.5s forwards}@keyframes load{to{width:100%}}header{padding:17px 16px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:#101016ee;backdrop-filter:blur(12px);z-index:2}.logo{font-weight:900;letter-spacing:2px}.logo span{color:var(--purple)}.money{font-weight:800;color:var(--green)}main{padding:17px 15px 90px;max-width:760px;margin:auto}.welcome{font-size:24px;font-weight:850;margin:8px 0 5px}.sub{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:19px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.stat small,.muted{color:var(--muted)}.stat b{display:block;font-size:19px;margin-top:6px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.sectionhead h2{font-size:17px;margin:0}.primary,.secondary,.danger{border-radius:10px;padding:11px 13px;font-weight:750}.primary{background:var(--purple);color:white}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#49202b;color:#ff9aaa}.car{margin-bottom:11px}.carTop{display:flex;justify-content:space-between;gap:8px}.carName{font-weight:800;font-size:16px}.price{font-weight:850;color:var(--green);white-space:nowrap}.carMeta{font-size:12px;color:var(--muted);margin:7px 0 11px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tag{font-size:11px;padding:5px 8px;background:var(--panel2);border-radius:7px;color:#c8c3d8}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{flex:1;min-width:90px}.nav{position:fixed;bottom:0;left:0;right:0;background:#171720f5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:3}.nav button{background:none;color:var(--muted);font-size:11px;padding:5px 8px}.nav button.active{color:var(--purple)}.nav strong{display:block;font-size:18px;margin-bottom:3px}.bar{height:6px;background:#343444;border-radius:8px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--purple)}.empty{text-align:center;padding:30px 15px;color:var(--muted)}.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.row:last-child{border:0}.toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);background:#302846;border:1px solid #59477e;border-radius:10px;padding:11px 15px;z-index:9;box-shadow:0 8px 30px #0008;max-width:90%;text-align:center}.hidden{display:none!important}
-</style></head><body>
-<div class="splash" id="splash"><div><div class="brand">MOROKA <span>STUDIO</span></div><h1>AUTODILER SIMULATOR</h1><p>АВТОМОБИЛЬНЫЙ БИЗНЕС</p><div class="loader"><i></i></div><p>POWERED BY MOROKA STUDIO</p></div></div>
-<header><div class="logo">MOROKA <span>STUDIO</span></div><div class="money" id="money">150 000 ₽</div></header><main id="app"></main>
-<nav class="nav"><button data-page="home" class="active"><strong>⌂</strong>Главная</button><button data-page="market"><strong>▦</strong>Автобазар</button><button data-page="garage"><strong>▤</strong>Гараж</button><button data-page="business"><strong>↗</strong>Бизнес</button></nav>
-<div id="toast" class="toast hidden"></div>
-<script>
-const $=s=>document.querySelector(s);const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';let state=JSON.parse(localStorage.getItem('ad_save')||'null')||{money:150000,cars:[],tool:false,sold:0,spent:0};let page='home',market=[];
-const models=[['ВАЗ 2107',55000],['ВАЗ 2114',115000],['LADA Priora',220000],['Ford Focus',360000],['Toyota Corolla',520000],['BMW 3 Series',680000],['Volkswagen Passat',430000],['Renault Logan',280000],['Hyundai Solaris',490000],['Kia Rio',470000],['Mercedes-Benz C-класс',750000],['Nissan Almera',310000]];
-const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,clamp=n=>Math.max(0,Math.min(100,n));
-function save(){localStorage.setItem('ad_save',JSON.stringify(state));$('#money').textContent=fmt(state.money)}
-function makeCar(){let m=models[rnd(0,models.length-1)],year=rnd(1998,2022),mileage=rnd(35000,380000),parts={engine:rnd(35,100),body:rnd(30,100),suspension:rnd(30,100),gearbox:rnd(35,100),interior:rnd(35,100),electric:rnd(35,100)};let car={id:Date.now()+Math.random(),model:m[0],base:m[1],year,mileage,realMileage:mileage,odoMileage:mileage,parts,trim:['Базовая','Комфорт','Люкс'][rnd(0,2)]};car.price=calc(car);return car}
-function avg(c){return Math.round(Object.values(c.parts).reduce((a,b)=>a+b,0)/6)}
-function calc(c){let age=Math.max(0,2026-c.year),condition=avg(c),wear=Math.max(0,c.mileage-50000)/100000;return Math.max(30000,Math.round(c.base*(1-age*.012)*(1-wear*.12)*(0.48+condition/100*.62)*(c.trim==='Люкс'?1.12:c.trim==='Комфорт'?1.05:1)))}
-function namePart(k){return({engine:'Двигатель',body:'Кузов',suspension:'Ходовая',gearbox:'КПП',interior:'Салон',electric:'Электрика'})[k]}
-function toast(t){let el=$('#toast');el.textContent=t;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2100)}
-function go(p){page=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
-function carCard(c,owned=false){let a=avg(c);return '<div class="card car"><div class="carTop"><div class="carName">'+c.model+'</div><div class="price">'+fmt(c.price)+'</div></div><div class="carMeta">'+c.year+' г. · '+fmt(c.odoMileage).replace(' ₽','')+' км · '+c.trim+'</div><div class="tags"><span class="tag">Состояние '+a+'%</span><span class="tag">Реальный пробег скрыт</span></div><div class="actions">'+(owned?'<button class="secondary" onclick="diagnose('+c.id+')">Диагностика</button><button class="secondary" onclick="repair('+c.id+')">Ремонт</button><button class="primary" onclick="sell('+c.id+')">Продать</button>':'<button class="primary" onclick="buy('+c.id+')">Купить за '+fmt(c.price)+'</button>')+'</div></div>'}
-function render(){save();let app=$('#app');if(page==='home'){app.innerHTML='<div class="welcome">Твой автосалон</div><div class="sub">Покупай автомобили, приводи их в порядок и зарабатывай.</div><div class="stats"><div class="stat"><small>Капитал</small><b>'+fmt(state.money)+'</b></div><div class="stat"><small>Автомобилей</small><b>'+state.cars.length+'</b></div><div class="stat"><small>Продано машин</small><b>'+state.sold+'</b></div><div class="stat"><small>Прибор одометра</small><b>'+(state.tool?'Куплен':'15 000 ₽')+'</b></div></div><div class="sectionhead"><h2>Быстрые действия</h2></div><div class="card"><p>Начни с подбора автомобиля на автобазаре. Проверяй узлы, учитывай расходы и выставляй свою цену.</p><div class="actions"><button class="primary" onclick="go(\'market\')">Открыть автобазар</button><button class="secondary" onclick="go(\'garage\')">Мой гараж</button></div></div><div class="sectionhead"><h2>Твой бизнес</h2></div><div class="card"><div class="row"><span>Начальный капитал</span><b>150 000 ₽</b></div><div class="row"><span>Всего продаж</span><b>'+state.sold+'</b></div><div class="row"><span>Расходы на покупки</span><b>'+fmt(state.spent)+'</b></div></div>'}
-if(page==='market'){app.innerHTML='<div class="welcome">Автобазар</div><div class="sub">Подборка автомобилей с разными годами, пробегом и состоянием.</div><div class="sectionhead"><h2>Предложения</h2><button class="secondary" onclick="refreshMarket()">Обновить</button></div>'+market.map(c=>carCard(c)).join('')}
-if(page==='garage'){app.innerHTML='<div class="welcome">Мой гараж</div><div class="sub">Автомобили, которыми ты владеешь.</div><div class="sectionhead"><h2>Автопарк · '+state.cars.length+'</h2></div>'+(state.cars.length?state.cars.map(c=>carCard(c,true)).join(''):'<div class="card empty">В гараже пока пусто.<br>Купи первый автомобиль на автобазаре.</div>')}
-if(page==='business'){app.innerHTML='<div class="welcome">Развитие бизнеса</div><div class="sub">Покупки оборудования и статистика.</div><div class="sectionhead"><h2>Оборудование</h2></div><div class="card"><div class="carTop"><b>Корректор показаний одометра</b><b class="price">15 000 ₽</b></div><p class="muted">Игровой инструмент для изменения отображаемого пробега. Реальный пробег и износ автомобиля не меняются.</p>'+(state.tool?'<span class="tag">Уже приобретён</span>':'<button class="primary" onclick="buyTool()">Купить прибор</button>')+'</div><div class="sectionhead"><h2>Финансы</h2></div><div class="card"><div class="row"><span>Продано автомобилей</span><b>'+state.sold+'</b></div><div class="row"><span>Расходы на покупки</span><b>'+fmt(state.spent)+'</b></div><div class="row"><span>Машин в гараже</span><b>'+state.cars.length+'</b></div></div><div class="sectionhead"><h2>Сохранение</h2></div><div class="card"><button class="secondary" onclick="save();toast(\'Прогресс сохранён\')">Сохранить игру</button> <button class="danger" onclick="resetGame()">Сбросить прогресс</button></div>'}}
-function refreshMarket(){market=Array.from({length:7},makeCar);render()}
-function buy(id){let c=market.find(x=>x.id===id);if(!c)return;if(state.money<c.price)return toast('Недостаточно денег');state.money-=c.price;state.spent+=c.price;state.cars.push(c);market=market.filter(x=>x.id!==id);toast('Автомобиль куплен');render()}
-function sell(id){let i=state.cars.findIndex(x=>x.id===id);if(i<0)return;let c=state.cars[i],value=calc(c);state.money+=value;state.cars.splice(i,1);state.sold++;toast('Продано за '+fmt(value));render()}
-function diagnose(id){let c=state.cars.find(x=>x.id===id);if(!c)return;let report=Object.entries(c.parts).map(([k,v])=>namePart(k)+': '+v+'%').join('\n');alert('ДИАГНОСТИКА · '+c.model+'\n\n'+report+'\n\nРеальный пробег: '+c.realMileage.toLocaleString('ru-RU')+' км\nНа одометре: '+c.odoMileage.toLocaleString('ru-RU')+' км'+(c.realMileage!==c.odoMileage?'\nОбнаружено несоответствие пробега!':''))}
-function repair(id){let c=state.cars.find(x=>x.id===id);if(!c)return;let keys=Object.keys(c.parts).filter(k=>c.parts[k]<95);if(!keys.length)return toast('Ремонт не требуется');let k=keys.sort((a,b)=>c.parts[a]-c.parts[b])[0],cost=Math.round((100-c.parts[k])*450);if(state.money<cost)return toast('Нужно '+fmt(cost));state.money-=cost;c.parts[k]=Math.min(100,c.parts[k]+rnd(18,35));c.price=calc(c);toast(namePart(k)+' улучшен · '+fmt(cost));render()}
-function buyTool(){if(state.money<15000)return toast('Недостаточно денег');state.money-=15000;state.tool=true;toast('Прибор приобретён');render()}
-function resetGame(){if(confirm('Удалить всё сохранение и начать заново?')){localStorage.removeItem('ad_save');state={money:150000,cars:[],tool:false,sold:0,spent:0};refreshMarket()}}
-refreshMarket();render();setTimeout(()=>{let s=$('#splash');s.style.opacity=0;setTimeout(()=>s.remove(),500)},1650);
-</script></body></html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100e18">
+  <meta name="description" content="AutoDiler Simulator — автомобильный бизнес-симулятор от MOROKA STUDIO">
+  <title>AutoDiler Simulator · MOROKA STUDIO</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div id="splash" class="splash">
+    <div class="splash-brand">MOROKA <span>STUDIO</span></div>
+    <div class="splash-car">AUTO<span>DILER</span></div>
+    <div class="splash-subtitle">SIMULATOR</div>
+    <div class="loader"><i></i></div>
+    <div class="splash-foot">POWERED BY MOROKA STUDIO</div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">M</span><div><b>AUTODILER</b><small>MOROKA STUDIO</small></div></div>
+      <div class="top-money"><small>ВАШ БАЛАНС</small><strong id="balance">150 000 ₽</strong></div>
+    </header>
+
+    <main>
+      <section id="dashboard" class="screen active">
+        <div class="welcome">
+          <div><span class="eyebrow">ВАШ БИЗНЕС</span><h1>Автодилер</h1><p>Путь от небольшого гаража до собственной сети автосалонов.</p></div>
+          <div class="level">УРОВЕНЬ <b id="level">1</b></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>КАПИТАЛ</span><b id="capital">150 000 ₽</b></article>
+          <article class="stat-card"><span>АВТОМОБИЛИ</span><b id="car-count">0</b></article>
+          <article class="stat-card"><span>ПРИБЫЛЬ</span><b id="profit">0 ₽</b></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">УПРАВЛЕНИЕ</span><h2>Быстрый доступ</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-screen="market"><span class="quick-icon">⌕</span><b>Автобазар</b><small>Подобрать автомобиль</small></button>
+          <button class="quick-card" data-screen="garage"><span class="quick-icon">▤</span><b>Мой автопарк</b><small>Ваши автомобили</small></button>
+          <button class="quick-card" data-screen="equipment"><span class="quick-icon">⚙</span><b>Оборудование</b><small>Инструменты дилера</small></button>
+          <button class="quick-card" data-screen="business"><span class="quick-icon">▥</span><b>Бизнес</b><small>Развитие и финансы</small></button>
+        </div>
+        <div class="panel notice"><div class="notice-icon">i</div><div><b>Начните с первой сделки</b><p>Найдите автомобиль на автобазаре. Проверяйте состояние узлов и не тратьте весь капитал на одну покупку.</p></div></div>
+      </section>
+
+      <section id="market" class="screen">
+        <div class="page-title"><span class="eyebrow">ПОИСК И ПОКУПКА</span><h1>Автобазар</h1><p>Каждый автомобиль имеет собственную историю, пробег и техническое состояние.</p></div>
+        <div class="filter-row"><span class="filter-chip active">Все автомобили</span><span class="filter-chip">До 150 000 ₽</span></div>
+        <div id="market-list" class="car-list"></div>
+      </section>
+
+      <section id="garage" class="screen">
+        <div class="page-title"><span class="eyebrow">ВАША КОЛЛЕКЦИЯ</span><h1>Мой автопарк</h1><p>Осматривайте, оценивайте и выставляйте автомобили на продажу.</p></div>
+        <div id="garage-list" class="car-list"></div>
+      </section>
+
+      <section id="equipment" class="screen">
+        <div class="page-title"><span class="eyebrow">ИНСТРУМЕНТЫ</span><h1>Оборудование</h1><p>Покупайте инструменты, чтобы открывать дополнительные возможности.</p></div>
+        <article class="equipment-card">
+          <div class="equipment-art">ODO</div><div class="equipment-info"><span class="eyebrow">ДЛЯ РАБОТЫ С ОДОМЕТРОМ</span><h2>Корректор одометра</h2><p>Открывает игровую функцию изменения отображаемого пробега. Реальный пробег и износ узлов не меняются.</p><strong>15 000 ₽</strong><button id="buy-device" class="primary-btn">Купить оборудование</button></div>
+        </article>
+        <div id="device-status" class="panel"></div>
+      </section>
+
+      <section id="business" class="screen">
+        <div class="page-title"><span class="eyebrow">ФИНАНСЫ</span><h1>Бизнес</h1><p>Следите за капиталом и результатами сделок.</p></div>
+        <div class="stats-grid"><article class="stat-card"><span>СТАРТОВЫЙ КАПИТАЛ</span><b>150 000 ₽</b></article><article class="stat-card"><span>ЧИСТАЯ ПРИБЫЛЬ</span><b id="business-profit">0 ₽</b></article></div>
+        <div class="panel"><b>История операций</b><div id="transactions" class="transactions"></div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-screen="dashboard"><span>⌂</span><small>Главная</small></button>
+      <button class="nav-item" data-screen="market"><span>⌕</span><small>Автобазар</small></button>
+      <button class="nav-item" data-screen="garage"><span>▤</span><small>Автопарк</small></button>
+      <button class="nav-item" data-screen="equipment"><span>⚙</span><small>Приборы</small></button>
+      <button class="nav-item" data-screen="business"><span>▥</span><small>Бизнес</small></button>
+    </nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+  <script src="js/data.js"></script>
+  <script src="js/economy.js"></script>
+  <script src="js/cars.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
