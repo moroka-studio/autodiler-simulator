@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100e18">
+  <meta name="description" content="AutoDiler Simulator — автомобильный бизнес-симулятор от MOROKA STUDIO">
+  <title>AutoDiler Simulator · MOROKA STUDIO</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div id="splash" class="splash">
+    <div class="splash-brand">MOROKA <span>STUDIO</span></div>
+    <div class="splash-car">AUTO<span>DILER</span></div>
+    <div class="splash-subtitle">SIMULATOR</div>
+    <div class="loader"><i></i></div>
+    <div class="splash-foot">POWERED BY MOROKA STUDIO</div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">M</span><div><b>AUTODILER</b><small>MOROKA STUDIO</small></div></div>
+      <div class="top-money"><small>ВАШ БАЛАНС</small><strong id="balance">150 000 ₽</strong></div>
+    </header>
+
+    <main>
+      <section id="dashboard" class="screen active">
+        <div class="welcome">
+          <div><span class="eyebrow">ВАШ БИЗНЕС</span><h1>Автодилер</h1><p>Путь от небольшого гаража до собственной сети автосалонов.</p></div>
+          <div class="level">УРОВЕНЬ <b id="level">1</b></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>КАПИТАЛ</span><b id="capital">150 000 ₽</b></article>
+          <article class="stat-card"><span>АВТОМОБИЛИ</span><b id="car-count">0</b></article>
+          <article class="stat-card"><span>ПРИБЫЛЬ</span><b id="profit">0 ₽</b></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">УПРАВЛЕНИЕ</span><h2>Быстрый доступ</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-screen="market"><span class="quick-icon">⌕</span><b>Автобазар</b><small>Подобрать автомобиль</small></button>
+          <button class="quick-card" data-screen="garage"><span class="quick-icon">▤</span><b>Мой автопарк</b><small>Ваши автомобили</small></button>
+          <button class="quick-card" data-screen="equipment"><span class="quick-icon">⚙</span><b>Оборудование</b><small>Инструменты дилера</small></button>
+          <button class="quick-card" data-screen="business"><span class="quick-icon">▥</span><b>Бизнес</b><small>Развитие и финансы</small></button>
+        </div>
+        <div class="panel notice"><div class="notice-icon">i</div><div><b>Начните с первой сделки</b><p>Найдите автомобиль на автобазаре. Проверяйте состояние узлов и не тратьте весь капитал на одну покупку.</p></div></div>
+      </section>
+
+      <section id="market" class="screen">
+        <div class="page-title"><span class="eyebrow">ПОИСК И ПОКУПКА</span><h1>Автобазар</h1><p>Каждый автомобиль имеет собственную историю, пробег и техническое состояние.</p></div>
+        <div class="filter-row"><span class="filter-chip active">Все автомобили</span><span class="filter-chip">До 150 000 ₽</span></div>
+        <div id="market-list" class="car-list"></div>
+      </section>
+
+      <section id="garage" class="screen">
+        <div class="page-title"><span class="eyebrow">ВАША КОЛЛЕКЦИЯ</span><h1>Мой автопарк</h1><p>Осматривайте, оценивайте и выставляйте автомобили на продажу.</p></div>
+        <div id="garage-list" class="car-list"></div>
+      </section>
+
+      <section id="equipment" class="screen">
+        <div class="page-title"><span class="eyebrow">ИНСТРУМЕНТЫ</span><h1>Оборудование</h1><p>Покупайте инструменты, чтобы открывать дополнительные возможности.</p></div>
+        <article class="equipment-card">
+          <div class="equipment-art">ODO</div><div class="equipment-info"><span class="eyebrow">ДЛЯ РАБОТЫ С ОДОМЕТРОМ</span><h2>Корректор одометра</h2><p>Открывает игровую функцию изменения отображаемого пробега. Реальный пробег и износ узлов не меняются.</p><strong>15 000 ₽</strong><button id="buy-device" class="primary-btn">Купить оборудование</button></div>
+        </article>
+        <div id="device-status" class="panel"></div>
+      </section>
+
+      <section id="business" class="screen">
+        <div class="page-title"><span class="eyebrow">ФИНАНСЫ</span><h1>Бизнес</h1><p>Следите за капиталом и результатами сделок.</p></div>
+        <div class="stats-grid"><article class="stat-card"><span>СТАРТОВЫЙ КАПИТАЛ</span><b>150 000 ₽</b></article><article class="stat-card"><span>ЧИСТАЯ ПРИБЫЛЬ</span><b id="business-profit">0 ₽</b></article></div>
+        <div class="panel"><b>История операций</b><div id="transactions" class="transactions"></div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-screen="dashboard"><span>⌂</span><small>Главная</small></button>
+      <button class="nav-item" data-screen="market"><span>⌕</span><small>Автобазар</small></button>
+      <button class="nav-item" data-screen="garage"><span>▤</span><small>Автопарк</small></button>
+      <button class="nav-item" data-screen="equipment"><span>⚙</span><small>Приборы</small></button>
+      <button class="nav-item" data-screen="business"><span>▥</span><small>Бизнес</small></button>
+    </nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+  <script src="js/data.js"></script>
+  <script src="js/economy.js"></script>
+  <script src="js/cars.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
