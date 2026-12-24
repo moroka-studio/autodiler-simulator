@@ -14,6 +14,7 @@ window.Cars = {
       body:generation.body,trim,year,basePrice:base,realMileage,odometer:realMileage,
       parts,trimFactor:[.88,1,1.06,1.14][this.random(0,3)],
       hiddenFault:this.random(1,100)<=24,owned:false,
+      owners:this.random(1,5),documents:this.random(1,100)>7,accidentHistory:this.random(1,100)<=22,serviceHistory:this.random(1,100)<=58,rare:this.random(1,100)<=4,
       tuning:{bodyKit:false,wheels:"stock",paint:"#777783",lowered:false,spoiler:false}
     };
     car.price=Economy.estimate(car); return car;
