@@ -30,6 +30,13 @@ window.Cars = {
     if(model==="mark ii" && gen==="X100") return "https://commons.wikimedia.org/wiki/Special:FilePath/JZX100_Toyota_Mark_II.jpg?width=1000";
     return "";
   },
+  photoCredit(car){
+    const model=(car.model||"").toLowerCase(),gen=(car.generation||"").toUpperCase();
+    if(model==="chaser"&&gen==="X100") return '<a href="https://commons.wikimedia.org/wiki/File:1999_Toyota_Chaser_jzx100.jpg" target="_blank" rel="noopener">Фото: FactSeekerkk · CC BY 4.0</a>';
+    if(model==="chaser"&&gen==="X90") return '<a href="https://commons.wikimedia.org/wiki/File:Toyota_chaser_jzx90_2.5avanteg_2_f.jpg" target="_blank" rel="noopener">Фото: Toyotacoronaexsaloon · CC BY-SA 4.0</a>';
+    if(model==="mark ii"&&gen==="X100") return '<a href="https://commons.wikimedia.org/wiki/File:JZX100_Toyota_Mark_II.jpg" target="_blank" rel="noopener">Фото: n-hid · общественное достояние</a>';
+    return '';
+  },
   visual(car){
     const t=car.tuning||{};
     const photo=this.photo(car);
